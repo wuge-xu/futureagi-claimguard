@@ -1,0 +1,1 @@
+# Core runtime uses Python 3.10+ standard library only (zero external dependencies for offline verification).

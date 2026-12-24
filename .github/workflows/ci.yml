@@ -1,0 +1,19 @@
+name: ClaimGuard Reliability CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit & adversarial tests
+        run: python -m unittest discover -s tests -v
+      - name: Run 12-case reliability benchmark & generate OTel traces + HTML dashboard
+        run: python run_claimguard.py benchmark --local-only
